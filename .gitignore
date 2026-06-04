@@ -1,0 +1,23 @@
+# Ignore Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Ignore environment files (contains secret API keys)
+.env
+.env.*
+
+# Ignore virtual environments
+venv/
+env/
+.venv/
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore test files
+test_import.py
+test_workflow.py
+error_log.txt
+workflow_log.txt

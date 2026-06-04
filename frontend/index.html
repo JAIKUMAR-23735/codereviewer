@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Reviewer | Multi-Agent Debugger</title>
+    <meta name="description" content="Paste your code and let 4 AI agents analyze, score, fix, and explain bugs instantly.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        <header>
+            <div class="logo-badge">4-AGENT AI SYSTEM</div>
+            <h1>Code <span class="gradient-text">Reviewer</span></h1>
+            <p class="subtitle">4 specialized AI agents analyze, score, fix &amp; explain your code</p>
+            <div class="agent-pills">
+                <span class="pill pill-red">🔍 Analyst</span>
+                <span class="pill pill-yellow">⭐ Scorer</span>
+                <span class="pill pill-green">🔧 Debugger</span>
+                <span class="pill pill-purple">📚 Educator</span>
+            </div>
+        </header>
+
+        <main>
+            <div class="input-panel glass-panel">
+                <div class="form-group">
+                    <label for="code-input">
+                        <span class="label-icon">📋</span>
+                        Paste your code below
+                    </label>
+                    <div class="editor-wrapper">
+                        <div class="editor-topbar">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                            <span class="editor-lang" id="lang-label">code</span>
+                        </div>
+                        <textarea id="code-input" spellcheck="false" placeholder="# Paste your Python, JavaScript, Java or any code here...
+def divide(a, b):
+    try:
+        return a / b
+    except:
+        print('Error')"></textarea>
+                    </div>
+                </div>
+                <button id="submit-btn" class="primary-btn">
+                    <span class="btn-icon">▶</span>
+                    <span class="btn-text">Review My Code</span>
+                    <div class="spinner hidden"></div>
+                </button>
+            </div>
+
+            <!-- Agent Progress Steps -->
+            <div id="progress-panel" class="hidden">
+                <div class="step-list">
+                    <div class="step" id="step-1">
+                        <div class="step-icon">🔍</div>
+                        <div class="step-info">
+                            <div class="step-name">Code Analyst</div>
+                            <div class="step-desc">Scanning for bugs and issues...</div>
+                        </div>
+                        <div class="step-status"><div class="mini-spinner hidden"></div></div>
+                    </div>
+                    <div class="step dimmed" id="step-2">
+                        <div class="step-icon">⭐</div>
+                        <div class="step-info">
+                            <div class="step-name">Quality Scorer</div>
+                            <div class="step-desc">Calculating quality score...</div>
+                        </div>
+                        <div class="step-status"><div class="mini-spinner hidden"></div></div>
+                    </div>
+                    <div class="step dimmed" id="step-3">
+                        <div class="step-icon">🔧</div>
+                        <div class="step-info">
+                            <div class="step-name">Debugger</div>
+                            <div class="step-desc">Rewriting the fixed code...</div>
+                        </div>
+                        <div class="step-status"><div class="mini-spinner hidden"></div></div>
+                    </div>
+                    <div class="step dimmed" id="step-4">
+                        <div class="step-icon">📚</div>
+                        <div class="step-info">
+                            <div class="step-name">Educator</div>
+                            <div class="step-desc">Writing your explanation...</div>
+                        </div>
+                        <div class="step-status"><div class="mini-spinner hidden"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div id="results-container" class="hidden">
+
+                <!-- Quality Score Card -->
+                <div class="result-card glass-panel score-card" id="card-score">
+                    <div class="card-header">
+                        <div class="card-icon score-bg">⭐</div>
+                        <div>
+                            <h2>Quality Scorer</h2>
+                            <p class="card-subtitle">Overall Code Quality</p>
+                        </div>
+                        <span class="agent-badge badge-yellow">Agent 2</span>
+                    </div>
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <svg viewBox="0 0 120 120" class="score-svg">
+                                <circle cx="60" cy="60" r="50" class="score-track"/>
+                                <circle cx="60" cy="60" r="50" class="score-fill" id="score-ring"/>
+                            </svg>
+                            <div class="score-number" id="score-number">0</div>
+                            <div class="score-label">/ 100</div>
+                        </div>
+                        <div class="score-breakdown" id="score-breakdown"></div>
+                    </div>
+                </div>
+
+                <!-- Bug Report -->
+                <div class="result-card glass-panel" id="card-bug">
+                    <div class="card-header">
+                        <div class="card-icon error-bg">🔍</div>
+                        <div>
+                            <h2>Code Analyst</h2>
+                            <p class="card-subtitle">Bug Report</p>
+                        </div>
+                        <span class="agent-badge badge-red">Agent 1</span>
+                    </div>
+                    <div class="card-content" id="bug-report-content"></div>
+                </div>
+
+                <!-- Fixed Code -->
+                <div class="result-card glass-panel" id="card-fix">
+                    <div class="card-header">
+                        <div class="card-icon success-bg">🔧</div>
+                        <div>
+                            <h2>Debugger</h2>
+                            <p class="card-subtitle">Fixed Code</p>
+                        </div>
+                        <span class="agent-badge badge-green">Agent 3</span>
+                    </div>
+                    <button class="copy-btn" id="copy-btn">📋 Copy</button>
+                    <pre><code id="fixed-code-content"></code></pre>
+                </div>
+
+                <!-- Explanation -->
+                <div class="result-card glass-panel" id="card-explain">
+                    <div class="card-header">
+                        <div class="card-icon info-bg">📚</div>
+                        <div>
+                            <h2>Educator</h2>
+                            <p class="card-subtitle">Explanation</p>
+                        </div>
+                        <span class="agent-badge badge-purple">Agent 4</span>
+                    </div>
+                    <div class="card-content" id="explanation-content"></div>
+                </div>
+
+                <!-- Educator Chatbot -->
+                <div class="result-card glass-panel chat-card" id="card-chat">
+                    <div class="card-header">
+                        <div class="card-icon chat-bg">💬</div>
+                        <div>
+                            <h2>Ask the Educator</h2>
+                            <p class="card-subtitle">Chat about your code, bugs, or concepts</p>
+                        </div>
+                        <span class="online-dot"></span>
+                    </div>
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="chat-bubble bot-bubble">
+                            <span class="bubble-avatar">🤖</span>
+                            <div class="bubble-text">Hi! I've reviewed your code. Feel free to ask me anything — why a bug happened, how the fix works, or any programming concept you're curious about!</div>
+                        </div>
+                    </div>
+                    <div class="chat-input-row">
+                        <input type="text" id="chat-input" placeholder="Ask a question about your code..." autocomplete="off"/>
+                        <button id="chat-send-btn" class="chat-send-btn">Send</button>
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="error-banner" class="hidden error-banner">
+                <span id="error-text"></span>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>Powered by <strong>Groq Llama 3.3</strong> · <strong>LangChain</strong> · <strong>RAG (FAISS)</strong> · <strong>4 AI Agents</strong></p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,3 +1,7 @@
+// Set your backend API URL here.
+// Replace 'http://127.0.0.1:8000' with your deployed Render backend URL (e.g., 'https://your-backend.onrender.com') when ready!
+const BACKEND_URL = 'http://127.0.0.1:8000';
+
 document.addEventListener('DOMContentLoaded', () => {
     const submitBtn  = document.getElementById('submit-btn');
     const btnText    = submitBtn.querySelector('.btn-text');
@@ -157,7 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const t4 = setTimeout(() => setStep(4), 10500);
 
         try {
-            const response = await fetch('http://127.0.0.1:8000/api/review', {
+            const response = await fetch(`${BACKEND_URL}/api/review`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ code })
@@ -275,7 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
         showTyping();
 
         try {
-            const response = await fetch('http://127.0.0.1:8000/api/chat', {
+            const response = await fetch(`${BACKEND_URL}/api/chat`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
